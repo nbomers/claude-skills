@@ -3,6 +3,23 @@
 Keeps Claude Code aware of your subscription's usage limits and steers long jobs through them, so an overnight run
 is not cut off at 100 % with nothing saved and nobody to resume it.
 
+## Install
+
+In a Claude Code session (v2.1.275 or later):
+
+```
+/plugin install usage-guard --marketplace nbomers/claude-skills
+```
+
+From your shell:
+
+```bash
+claude plugin marketplace add nbomers/claude-skills
+claude plugin install usage-guard@claude-skills
+```
+
+## What it does
+
 - **Band above the prompt:** each rate-limit window (5 hours, week) with the share used and when it resets, plus the
   stage that applies. A toast at 80 % and at 90 % per window.
 - **`usage` tool for Claude:** the windows, the session's estimated cost (not a bill), the context size, what one step

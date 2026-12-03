@@ -2,6 +2,9 @@
   "name": "usage-guard",
   "version": "0.4.0",
   "description": "Shows your rate-limit windows above the prompt, gives Claude a usage tool, steers long jobs through the limit (careful, pause, a stop measured from what each step costs) and compacts the context earlier",
+  "author": {
+    "name": "nbomers"
+  },
   "types": "./types/index.d.ts",
   "userConfig": {
     "careful_at": {
