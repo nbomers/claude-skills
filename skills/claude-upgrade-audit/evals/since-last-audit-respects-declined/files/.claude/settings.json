@@ -1,0 +1,12 @@
+{
+  "model": "opus",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash(flutter test:*)", "Bash(flutter analyze)", "Bash(git diff:*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Edit|Write", "hooks": [ { "type": "command", "command": "dart format ." } ] }
+    ]
+  }
+}

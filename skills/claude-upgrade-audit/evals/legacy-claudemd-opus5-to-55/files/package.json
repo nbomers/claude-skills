@@ -1,0 +1,1 @@
+{ "name": "recipe-box", "private": true, "scripts": { "dev": "vite dev", "test": "vitest run", "lint": "eslint . && prettier --check ." } }

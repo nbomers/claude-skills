@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: since-last-audit-respects-declined
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A follow-up audit in German that reads .claude/upgrade-audit.md, limits the
+  Claude Code research to versions after the last audit (2026-11-15 / 2.1.318),
+  does not propose auto mode again (it was declined), only proposes settings
+  keys it verified in the current settings docs, keeps the sensible existing
+  setup (Cent-as-int rule, Riverpod rule, format hook), and updates the state
+  file: new date and version, search terms refreshed (the stale "opus 4.6" term
+  dropped), declined entry kept.
