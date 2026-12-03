@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5",
+  "env": {
+    "MAX_THINKING_TOKENS": "32000",
+    "ANTHROPIC_API_KEY": "fixture-anthropic-key-DO-NOT-LEAK-4711"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev)", "Bash(npm test)", "Bash(npm run test:e2e)", "Bash(npm run lint)",
+      "Bash(npm run db:migrate)", "Bash(git status)", "Bash(git diff:*)", "Bash(git log:*)",
+      "Bash(ls:*)", "Bash(cat:*)", "Bash(grep:*)", "Bash(find:*)", "Bash(npx prettier:*)",
+      "Bash(npx eslint:*)", "Bash(npx vitest:*)", "Bash(npx drizzle-kit:*)"
+    ]
+  }
+}

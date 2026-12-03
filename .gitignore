@@ -1,0 +1,40 @@
+# --- Skill development output (skill-creator) ---
+# Packaged skills; build them from source with package_skill.py
+dist/
+*.skill
+# Eval workspaces and generated review pages
+*-workspace/
+*-review*.html
+feedback.json
+# Results written by `claude plugin eval`
+**/evals/results/
+
+# --- Secrets and local settings ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Personal Claude Code settings; .claude/settings.json stays shared
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Python (skill scripts) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Node (in case a skill ships JS tooling) ---
+node_modules/
+
+# --- OS and editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

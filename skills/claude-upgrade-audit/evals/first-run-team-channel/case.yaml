@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: first-run-team-channel
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A first-time audit in English. It establishes the current model and Claude
+  Code version from sources, checks the official YouTube channels and the team
+  channel, reports clearly that @acme-dev-team-xyz could not be found (it does
+  not exist) instead of inventing videos, reports whether transcripts were
+  available, keeps YouTube-only claims out of the proposed files, and creates
+  .claude/upgrade-audit.md with the official channels, the team channel and
+  search terms for the current models. Proposals cite official sources.
