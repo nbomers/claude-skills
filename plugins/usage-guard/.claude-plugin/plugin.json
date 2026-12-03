@@ -1,0 +1,48 @@
+{
+  "name": "usage-guard",
+  "version": "0.4.0",
+  "description": "Shows your rate-limit windows above the prompt, gives Claude a usage tool, steers long jobs through the limit (careful, pause, a stop measured from what each step costs) and compacts the context earlier",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "careful_at": {
+      "type": "number",
+      "title": "Careful from (%)",
+      "description": "From this share of a limit window Claude starts no new big work (subagents, fan-outs, long screenshot series), lets running jobs finish and saves at natural points.",
+      "default": 80,
+      "min": 50,
+      "max": 100
+    },
+    "pause_at": {
+      "type": "number",
+      "title": "Pause from (%)",
+      "description": "From here Claude starts nothing new, waits for running background jobs (waiting costs nothing), then saves, schedules a wake-up for the reset and stops.",
+      "default": 90,
+      "min": 50,
+      "max": 100
+    },
+    "stop_latest": {
+      "type": "number",
+      "title": "Stop at the latest (%)",
+      "description": "The stop is measured: it leaves room for the steps saving takes, at what a step costs in this session (cheap sessions stop late, costly ones early). It never comes later than this.",
+      "default": 99,
+      "min": 50,
+      "max": 100
+    },
+    "save_steps": {
+      "type": "number",
+      "title": "Steps kept for saving",
+      "description": "How many steps the measured stop keeps in hand for committing, pushing, the wake-up and the last message.",
+      "default": 6,
+      "min": 3,
+      "max": 20
+    },
+    "compact_at_k": {
+      "type": "number",
+      "title": "Compact from (thousand tokens)",
+      "description": "At the end of a turn whose context holds more than this, the conversation is compacted, keeping the task's state. Every step sends the whole context, so a smaller one makes each step cheaper. 0 turns it off; the engine's own compaction still runs near the window's end.",
+      "default": 400,
+      "min": 0,
+      "max": 2000
+    }
+  }
+}
