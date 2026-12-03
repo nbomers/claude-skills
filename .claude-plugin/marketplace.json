@@ -1,0 +1,14 @@
+{
+  "name": "claude-skills",
+  "description": "Plugins from nbomers/claude-skills",
+  "owner": {
+    "name": "nbomers"
+  },
+  "plugins": [
+    {
+      "name": "usage-guard",
+      "source": "./plugins/usage-guard",
+      "description": "Shows your rate-limit windows above the prompt, gives Claude a usage tool and steers long jobs through the limit"
+    }
+  ]
+}
